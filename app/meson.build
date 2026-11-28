@@ -26,6 +26,7 @@ src = [
     'src/keyboard_sdk.c',
     'src/mouse_capture.c',
     'src/mouse_sdk.c',
+    'src/network_discovery.c',
     'src/opengl.c',
     'src/options.c',
     'src/packet_merger.c',
@@ -177,6 +178,7 @@ endif
 if host_machine.system() == 'windows'
     dependencies += cc.find_library('mingw32')
     dependencies += cc.find_library('ws2_32')
+    dependencies += cc.find_library('iphlpapi')
 endif
 
 check_functions = [

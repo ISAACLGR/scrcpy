@@ -9,6 +9,7 @@
 
 #include "cli.h"
 #include "events.h"
+#include "network_discovery.h"
 #include "options.h"
 #include "scrcpy.h"
 #ifdef HAVE_USB
@@ -73,6 +74,18 @@ main_scrcpy(int argc, char *argv[]) {
     if (args.version) {
         scrcpy_print_version();
         ret = SCRCPY_EXIT_SUCCESS;
+        goto end;
+    }
+
+    if (args.opts.discover_wifi) {
+        struct sc_discovery_result result;
+        if (sc_network_discover(&result)) {
+            sc_network_discovery_print(&result);
+            ret = SCRCPY_EXIT_SUCCESS;
+        } else {
+            LOGE("Network discovery failed");
+            ret = SCRCPY_EXIT_FAILURE;
+        }
         goto end;
     }
 

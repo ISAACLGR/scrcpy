@@ -112,6 +112,7 @@ enum {
     OPT_IGNORE_VIDEO_ENCODER_CONSTRAINTS,
     OPT_NO_TERMINAL_TITLE,
     OPT_HWDEC,
+    OPT_DISCOVER_WIFI,
 };
 
 struct sc_option {
@@ -442,6 +443,15 @@ static const struct sc_option options[] = {
                 "\"d3d11va\" (Windows only) and \"videotoolbox\" (macOS "
                 "only).\n"
                 "Default is \"auto\".",
+    },
+    {
+        .longopt_id = OPT_DISCOVER_WIFI,
+        .longopt = "discover-wifi",
+        .text = "Discover Android devices on the local network and list them.\n"
+                "This scans the local network for devices that may be running "
+                "ADB over TCP/IP (typically on port 5555).\n"
+                "Useful for finding devices to connect wirelessly without knowing "
+                "their IP addresses.",
     },
     {
         .longopt_id = OPT_IGNORE_VIDEO_ENCODER_CONSTRAINTS,
@@ -3009,6 +3019,9 @@ parse_args_with_getopt(struct scrcpy_cli_args *args, int argc, char *argv[],
                 if (!parse_hwdec_mode(optarg, &opts->hwdec_mode)) {
                     return false;
                 }
+                break;
+            case OPT_DISCOVER_WIFI:
+                opts->discover_wifi = true;
                 break;
             default:
                 // getopt prints the error message on stderr

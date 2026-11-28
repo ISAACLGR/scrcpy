@@ -1,0 +1,80 @@
+INSTRUÇÕES PARA BUILD DO SCRCPY NO WINDOWS
+==========================================
+
+Seguindo as instruções oficiais: https://github.com/Genymobile/scrcpy/blob/master/doc/build.md
+
+SITUAÇÃO ATUAL:
+---------------
+- SDL3 não está disponível no MSYS2 via pacman (apenas SDL2)
+- O ambiente MSYS2 MinGW 64-bit está quebrado: gcc existe (v16.2.0) mas não consegue criar executáveis
+- Tentativas de reinstalar gcc falharam devido a conflitos de dependências (libwinpthread-git vs libwinpthread)
+- make não está sendo encontrado no PATH mesmo após instalação
+- Meson não consegue obter definições do pré-processador do gcc
+
+DIAGNÓSTICO:
+------------
+O ambiente MSYS2 está em estado inconsistente e não é viável para compilar o scrcpy.
+O gcc não funciona corretamente, o que impede:
+- Compilação de SDL3, FFmpeg, libusb
+- Configuração do meson
+- Compilação do scrcpy
+
+SOLUÇÃO RECOMENDADA: Cross-compile do Linux
+--------------------------------------------
+
+Este é o método oficial recomendado no documento build.md e evita os problemas do MSYS2.
+
+REQUISITOS:
+-----------
+- Máquina Linux ou WSL (Windows Subsystem for Linux) funcionando
+- Acesso ao código fonte do scrcpy
+
+PASSOS:
+-------
+1. No Linux, instale mingw e dependências:
+   sudo apt update
+   sudo apt install mingw-w64 mingw-w64-tools libz-mingw-w64-dev
+
+2. Instale JDK para compilar o servidor:
+   sudo apt install openjdk-17-jdk
+
+3. Clone o repositório (se ainda não tiver):
+   git clone https://github.com/Genymobile/scrcpy.git
+   cd scrcpy
+
+4. Aplique suas modificações do código Wi-Fi Discovery
+
+5. Execute o script de release:
+   ./release.sh
+
+6. Isso gerará releases win32 e win64 em dist/
+
+7. Copie o release win64 para o Windows:
+   dist/scrcpy-win64-v5.0.1/
+
+
+OPÇÃO 2: Reinstalar MSYS2 completamente
+----------------------------------------
+
+Se você preferir continuar com MSYS2, a única solução é reinstalar completamente:
+
+1. Desinstale MSYS2
+2. Baixe a versão mais recente de https://www.msys2.org/
+3. Instale e execute o comando de atualização inicial
+4. Siga as instruções para o terminal MinGW 64-bit
+
+
+OPÇÃO 3: Usar release pré-existente e aplicar patch
+----------------------------------------------------
+
+Se você só precisa testar a funcionalidade --discover-wifi, pode usar o release
+existente em C:\acessaAndroidwif\scrcpy-win64-v5.0\scrcpy-win64-v5.0\ e apenas
+recompilar o client com as alterações do código fonte.
+
+ARQUIVOS CRIADOS:
+-----------------
+- build_msys2.sh: Script bash para compilar dependências do zero
+- build_release_windows.bat: Script batch atualizado
+- run_build.sh: Script bash com todos os passos
+- executar_build_manual.sh: Script simplificado para execução manual
+- INSTRUCOES_BUILD.txt: Este arquivo com instruções detalhadas

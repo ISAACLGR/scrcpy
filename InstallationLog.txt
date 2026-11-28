@@ -1,0 +1,8 @@
+************************************* Invoked: sáb out 10 16:52:37 2026
+[0] Arguments: C:\Users\Rene\AppData\Local\Temp\msys2_install\msys2-installer.exe, install, --dir, C:\msys64, --confirm-command
+[56] Operations sanity check succeeded.
+[70] Using metadata cache from "C:/Users/Rene/AppData/Local/cache\\qt-installer-framework\\d75f1c19-3379-3717-ae8d-1404b51494a9"
+[71] Found 0 cached items.
+[101] Loaded control script ":/metadata/installer-config/control_js.js"
+[101] No target directory specified, using default value: ""
+[101] Warning: The installation path cannot be empty, please specify a valid directory.
